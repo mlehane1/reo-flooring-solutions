@@ -41,11 +41,11 @@
   <section class="hero"><div class="wrap hero-grid">
     <div>
       <span class="eyebrow">Solutions from the floor up · since 2012</span>
-      <h1>The right floor,<br>seen in <em>your</em> room<br>before you buy.</h1>
-      <p class="lead">Charlotte's flooring partner for carpet, luxury vinyl, hardwood and tile — now you can browse every product, preview it in your space, and measure your room in minutes.</p>
+      <h1>The right floor,<br>chosen &amp; <em>installed</em><br>with confidence.</h1>
+      <p class="lead">Charlotte's flooring partner for carpet, luxury vinyl, hardwood and tile — browse hundreds of products, compare what makes them last, and get a fast quote.</p>
       <div class="hero-cta">
         <button class="btn btn-primary" data-view="shop">Browse the floors</button>
-        <button class="btn btn-ghost" onclick="Visualizer.open(PRODUCTS.find(p=>p.id==='mh-solidtech-oak'),0)">◳ Try the room visualizer</button>
+        <button class="btn btn-ghost" onclick="App.openQuote(null,null)">Get a free quote</button>
       </div>
       <div class="hero-stats">
         <div class="s"><b>1,000s</b><span>Satisfied clients</span></div>
@@ -58,7 +58,7 @@
       <div class="tile t2"><canvas></canvas></div>
       <div class="tile t3"><canvas></canvas></div>
       <div class="tile t4"><canvas></canvas></div>
-      <div class="badge">◳ See it in <b>your room</b></div>
+      <div class="badge">★ 1,000s of <b>happy clients</b></div>
     </div>
   </div></section>
 
@@ -74,29 +74,24 @@
     <div class="product-grid" id="featGrid"></div>
   </div></section>
 
-  <!-- differentiator promos -->
+  <!-- inspiration gallery (auto-shows when photos are added to images/gallery/) -->
+  <section class="section inspo-wrap" id="inspoWrap" hidden style="padding-top:0"><div class="wrap">
+    <div class="section-head"><div><span class="eyebrow">Inspiration</span><h2>Real rooms, real floors.</h2></div>
+      <button class="btn btn-ghost" data-view="shop">Find your look →</button></div>
+    <div class="inspo-grid" id="inspoGrid"></div>
+  </div></section>
+
+  <!-- differentiator promos: Quality Lab + Measure -->
   <section class="section" style="padding-top:0"><div class="wrap promos">
     <div class="promo viz"><div class="deco"></div><div class="deco b"></div>
-      <span class="tag">Picture this</span><h3>See any floor in your own room</h3>
-      <p>Upload a photo of your space — or use a demo room — and preview real materials with true perspective and lighting.</p>
-      <div><button class="btn btn-primary" onclick="Visualizer.open(PRODUCTS.find(p=>p.id==='ka-luxe-velvet'),0)">Launch visualizer</button></div>
+      <span class="tag">The Quality Lab</span><h3>Why two floors that look alike aren't the same</h3>
+      <p>See how carpet weight, pad thickness and vinyl wear layer change comfort, quiet and how long your floor lasts.</p>
+      <div><button class="btn btn-primary" data-view="lab">Explore the Quality Lab</button></div>
     </div>
     <div class="promo meas"><div class="deco"></div><div class="deco b"></div>
       <span class="tag">Measure</span><h3>Estimate your square footage in minutes</h3>
       <p>Sketch your room or trace it from a photo to get instant square footage, waste allowance and a material estimate.</p>
       <div><button class="btn btn-primary" onclick="Measure.open(null)">Open measure tool</button></div>
-    </div>
-  </div></section>
-
-  <!-- quality lab teaser -->
-  <section class="section" style="padding-top:0"><div class="wrap">
-    <div class="cta-band" style="background:linear-gradient(135deg,#1E3A5F,#2C5C3A);text-align:left">
-      <div style="max-width:620px">
-        <span class="eyebrow" style="color:#A9C7E8">The Quality Lab</span>
-        <h2 style="margin:8px 0 12px">Why two floors that look alike<br>aren't the same floor.</h2>
-        <p style="margin:0 0 24px">Carpet weight, pad thickness, vinyl wear layer — see exactly how the specs change comfort, quiet and how long your floor lasts.</p>
-        <button class="btn btn-primary" data-view="lab">Explore the Quality Lab</button>
-      </div>
     </div>
   </div></section>
 
@@ -159,7 +154,7 @@
   <span class="eyebrow">What we do</span>
   <h1 style="font-size:clamp(2.2rem,4vw,3.4rem);max-width:18ch;margin:6px 0 14px">More than flooring — a managed, on-schedule install.</h1>
   <p style="color:var(--ink-soft);max-width:60ch;font-size:1.1rem">R.E.O. Flooring Solutions supplies and installs vinyl, tile, carpet and hardwood for single-family homes, multifamily communities and bank-owned properties across the Charlotte metro and surrounding counties.</p>
-  <div class="cat-rail" style="grid-template-columns:repeat(3,1fr);margin-top:36px">
+  <div class="svc-grid" style="margin-top:36px">
     <div class="lab-card"><span class="eyebrow muted">01</span><h3 style="margin:6px 0 8px">Flooring installation</h3><p style="color:var(--ink-soft)">Expert installation of carpet, luxury vinyl, hardwood, laminate and tile — done right, cleaned up, and built to last.</p></div>
     <div class="lab-card"><span class="eyebrow muted">02</span><h3 style="margin:6px 0 8px">Job supervision &amp; coordination</h3><p style="color:var(--ink-soft)">We manage the schedule, crews and materials end-to-end so your turn or remodel stays on time and on budget.</p></div>
     <div class="lab-card"><span class="eyebrow muted">03</span><h3 style="margin:6px 0 8px">Property &amp; multifamily turns</h3><p style="color:var(--ink-soft)">Fast, reliable flooring for bank-owned and rental properties — volume pricing and dependable turnaround.</p></div>
@@ -200,7 +195,7 @@
 <footer class="site"><div class="wrap">
   <div class="foot-grid">
     <div>
-      <img src="images/image.png" alt="R.E.O. Flooring Solutions" style="height:46px;margin-bottom:14px;filter:brightness(0) invert(1);opacity:.92">
+      <span style="display:inline-block;background:#fff;padding:10px 14px;border-radius:10px;margin-bottom:16px;box-shadow:var(--shadow-sm)"><img src="images/image.png" alt="R.E.O. Flooring Solutions" style="height:38px;display:block"></span>
       <p style="max-width:32ch">Solutions from the floor up. Charlotte metro's trusted source for carpet, vinyl, hardwood and tile since 2012.</p>
     </div>
     <div><h5>Explore</h5><a href="#" data-view="shop">Shop floors</a><a href="#" data-view="lab">Quality Lab</a><a href="#" data-view="services">Services</a><a href="#" data-view="about">About</a></div>

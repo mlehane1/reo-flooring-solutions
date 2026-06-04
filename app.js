@@ -58,13 +58,30 @@ const App = (() => {
       vs.querySelectorAll("[data-vendor]").forEach(b=> b.onclick=()=>{ filters.vendors=new Set([b.dataset.vendor]); syncFilterUI(); go("shop"); });
       vs.dataset.done="1";
     }
+    loadGallery();
+  }
+
+  /* Inspiration gallery — populated from the GALLERY list in data.js.
+     Section stays hidden until GALLERY has entries; any image that fails
+     to load drops itself out gracefully. */
+  function loadGallery(){
+    const wrap=document.getElementById("inspoWrap"), grid=document.getElementById("inspoGrid");
+    if(!grid || grid.dataset.done) return; grid.dataset.done="1";
+    if(typeof GALLERY==="undefined" || !GALLERY.length) return;
+    GALLERY.forEach(g=>{
+      const fig=document.createElement("figure"); if(g.span) fig.className=g.span;
+      fig.innerHTML=`<img src="${g.src}" alt="" loading="lazy" onerror="this.closest('figure').remove()">${g.label?`<figcaption>${g.label}</figcaption>`:""}`;
+      grid.appendChild(fig);
+    });
+    wrap.hidden=false;
   }
 
   /* ---------- product card ---------- */
   function cardHTML(p){
     const v=vendorById(p.vendor);
+    const media = p.img ? `<img src="${p.img}" alt="${p.name}" loading="lazy" style="width:100%;height:100%;object-fit:cover">` : `<canvas></canvas>`;
     return `<article class="pcard" data-id="${p.id}">
-      <div class="thumb"><canvas></canvas>
+      <div class="thumb">${media}
         ${p.featured?'<span class="flag feat">Featured</span>': (p.waterproof?'<span class="flag">Waterproof</span>':'')}
         <button class="room-btn" data-room>◳ See in room</button>
       </div>
@@ -78,7 +95,7 @@ const App = (() => {
   function wireCards(scope){
     scope.querySelectorAll(".pcard").forEach(el=>{
       const p=PRODUCTS.find(x=>x.id===el.dataset.id);
-      paintInto(el.querySelector("canvas"), p.tex, p.colors[0].palette, p.id+"|0");
+      const c=el.querySelector("canvas"); if(c) paintInto(c, p.tex, p.colors[0].palette, p.id+"|0");
       el.onclick=e=>{ if(e.target.closest("[data-room]")){ Visualizer.open(p,0); } else openProduct(p); };
     });
   }
@@ -155,7 +172,7 @@ const App = (() => {
     const body=document.getElementById("pdBody");
     const tags=[]; if(p.waterproof)tags.push("100% Waterproof"); if(p.petFriendly)tags.push("Pet Friendly"); tags.push(p.category);
     body.innerHTML=`
-      <div class="pd-hero"><canvas id="pdHero"></canvas></div>
+      <div class="pd-hero">${p.img?`<img src="${p.img}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover">`:`<canvas id="pdHero"></canvas>`}</div>
       <div style="padding-top:18px">
         <span class="pd-vend">${v.name}${v.logo?` · ${v.note}`:''}</span>
         <h2 class="pd-title">${p.name}</h2>
@@ -179,7 +196,7 @@ const App = (() => {
         <button class="btn btn-primary btn-block" id="pdQuote" style="margin-top:10px">Request a quote</button>
         <p class="notice">Prototype preview — material shown is a procedural sample. Final photography & live pricing come from the CMS in the production build.</p>
       </div>`;
-    const paintHero=()=> paintInto(document.getElementById("pdHero"), p.tex, p.colors[ci].palette, p.id+"|"+ci);
+    const paintHero=()=>{ const h=document.getElementById("pdHero"); if(h) paintInto(h, p.tex, p.colors[ci].palette, p.id+"|"+ci); };
     document.querySelector("#view-overlay"); // noop
     document.getElementById("pdDrawer").classList.add("show");
     document.querySelector(".scrim").classList.add("show");

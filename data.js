@@ -233,6 +233,13 @@ const PADS = [
   { id:"luxury",  name:"Luxury 1/2 10 lb",  thickness:0.50, density:10, rebond:true,  noise:10, comfort:10, life:15, label:'1/2" · 10 lb visco' },
 ];
 
+/* ---- Inspiration gallery ----
+   Drop room photos in images/gallery/ and list them here. The
+   "Real rooms, real floors" section on the home page appears
+   automatically once this has entries. span: "tall" | "wide" | "".
+   e.g. { src:"images/gallery/living.jpg", label:"Living room", span:"tall" } */
+const GALLERY = [];
+
 /* convenience lookups */
 const vendorById = id => VENDORS.find(v => v.id === id) || {name:id, color:"#888"};
 const categoryById = id => CATEGORIES.find(c => c.id === id);
