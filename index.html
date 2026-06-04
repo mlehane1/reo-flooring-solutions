@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
+<title>R.E.O. Flooring Solutions — Carpet, Vinyl, Hardwood & Tile · Charlotte Metro</title>
+<meta name="description" content="Browse carpet, luxury vinyl, hardwood, laminate and tile from Mohawk, Karastan, Mullican, Bruce, Armstrong and more. See any floor in your room, measure your space, and get a fast quote.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ================= NAV ================= -->
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#" data-view="home"><img class="logo" src="images/image.png" alt="R.E.O. Flooring Solutions"></a>
+    <nav class="nav-links">
+      <a href="#" data-view="home">Home</a>
+      <a href="#" data-view="shop">Shop Floors</a>
+      <a href="#" data-view="lab">Quality Lab</a>
+      <a href="#" data-view="services">Services</a>
+      <a href="#" data-view="about">About</a>
+      <a href="#" data-view="contact">Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <div class="nav-phone">(704) 821-1133<span>Charlotte Metro</span></div>
+      <button class="btn btn-primary btn-sm" onclick="App.openQuote(null,null)">Get a quote</button>
+      <button class="iconbtn burger" id="burger" aria-label="Menu">☰</button>
+    </div>
+  </div>
+  <div class="wrap nav-links" id="mnav" style="display:none;flex-direction:column;padding-bottom:14px">
+    <a href="#" data-view="home">Home</a><a href="#" data-view="shop">Shop Floors</a><a href="#" data-view="lab">Quality Lab</a>
+    <a href="#" data-view="services">Services</a><a href="#" data-view="about">About</a><a href="#" data-view="contact">Contact</a>
+  </div>
+</header>
+
+<!-- ================= HOME ================= -->
+<main id="view-home" class="view">
+  <section class="hero"><div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Solutions from the floor up · since 2012</span>
+      <h1>The right floor,<br>seen in <em>your</em> room<br>before you buy.</h1>
+      <p class="lead">Charlotte's flooring partner for carpet, luxury vinyl, hardwood and tile — now you can browse every product, preview it in your space, and measure your room in minutes.</p>
+      <div class="hero-cta">
+        <button class="btn btn-primary" data-view="shop">Browse the floors</button>
+        <button class="btn btn-ghost" onclick="Visualizer.open(PRODUCTS.find(p=>p.id==='mh-solidtech-oak'),0)">◳ Try the room visualizer</button>
+      </div>
+      <div class="hero-stats">
+        <div class="s"><b>1,000s</b><span>Satisfied clients</span></div>
+        <div class="s"><b>9</b><span>Premium brands</span></div>
+        <div class="s"><b>12+ yrs</b><span>Across the Carolinas</span></div>
+      </div>
+    </div>
+    <div class="hero-art" id="heroTiles">
+      <div class="tile t1"><canvas></canvas></div>
+      <div class="tile t2"><canvas></canvas></div>
+      <div class="tile t3"><canvas></canvas></div>
+      <div class="tile t4"><canvas></canvas></div>
+      <div class="badge">◳ See it in <b>your room</b></div>
+    </div>
+  </div></section>
+
+  <section class="section"><div class="wrap">
+    <div class="section-head"><div><span class="eyebrow">Shop by category</span><h2>Every surface, one trusted installer.</h2></div>
+      <p>From plush bedroom carpet to 100% waterproof vinyl for the busiest kitchens.</p></div>
+    <div class="cat-rail" id="catRail"></div>
+  </div></section>
+
+  <section class="section" style="padding-top:0"><div class="wrap">
+    <div class="section-head"><div><span class="eyebrow">Featured floors</span><h2>Designer-picked, field-proven.</h2></div>
+      <button class="btn btn-ghost" data-view="shop">View all floors →</button></div>
+    <div class="product-grid" id="featGrid"></div>
+  </div></section>
+
+  <!-- differentiator promos -->
+  <section class="section" style="padding-top:0"><div class="wrap promos">
+    <div class="promo viz"><div class="deco"></div><div class="deco b"></div>
+      <span class="tag">Picture this</span><h3>See any floor in your own room</h3>
+      <p>Upload a photo of your space — or use a demo room — and preview real materials with true perspective and lighting.</p>
+      <div><button class="btn btn-primary" onclick="Visualizer.open(PRODUCTS.find(p=>p.id==='ka-luxe-velvet'),0)">Launch visualizer</button></div>
+    </div>
+    <div class="promo meas"><div class="deco"></div><div class="deco b"></div>
+      <span class="tag">Measure</span><h3>Estimate your square footage in minutes</h3>
+      <p>Sketch your room or trace it from a photo to get instant square footage, waste allowance and a material estimate.</p>
+      <div><button class="btn btn-primary" onclick="Measure.open(null)">Open measure tool</button></div>
+    </div>
+  </div></section>
+
+  <!-- quality lab teaser -->
+  <section class="section" style="padding-top:0"><div class="wrap">
+    <div class="cta-band" style="background:linear-gradient(135deg,#1E3A5F,#2C5C3A);text-align:left">
+      <div style="max-width:620px">
+        <span class="eyebrow" style="color:#A9C7E8">The Quality Lab</span>
+        <h2 style="margin:8px 0 12px">Why two floors that look alike<br>aren't the same floor.</h2>
+        <p style="margin:0 0 24px">Carpet weight, pad thickness, vinyl wear layer — see exactly how the specs change comfort, quiet and how long your floor lasts.</p>
+        <button class="btn btn-primary" data-view="lab">Explore the Quality Lab</button>
+      </div>
+    </div>
+  </div></section>
+
+  <!-- vendors -->
+  <section class="section" style="padding-top:0"><div class="wrap">
+    <div class="section-head"><div><span class="eyebrow">Our brands</span><h2>We carry the names you trust.</h2></div>
+      <p>Add or retire a brand any time — the catalog updates instantly in the production CMS.</p></div>
+    <div class="vendor-strip" id="vendorStrip"></div>
+  </div></section>
+
+  <!-- reviews -->
+  <section class="section" style="padding-top:0"><div class="wrap">
+    <div class="section-head"><div><span class="eyebrow">Reviews</span><h2>Thousands of satisfied clients.</h2></div></div>
+    <div class="reviews">
+      <div class="review"><div class="stars">★★★★★</div><p>"R.E.O. handled our whole townhome turn — carpet and LVP — on schedule and spotless. The coordination was the easiest part of the project."</p><div class="who"><i>JM</i><div><b>Jordan M.</b><span>Property manager · Matthews</span></div></div></div>
+      <div class="review"><div class="stars">★★★★★</div><p>"Being able to see the floor in our actual living room sold us instantly. Install crew was professional and quick."</p><div class="who"><i>SP</i><div><b>Sara P.</b><span>Homeowner · Waxhaw</span></div></div></div>
+      <div class="review"><div class="stars">★★★★★</div><p>"Fair pricing, real guidance on the right pad, and zero surprises. We've used them on three properties now."</p><div class="who"><i>DT</i><div><b>Derek T.</b><span>Investor · Charlotte</span></div></div></div>
+    </div>
+  </div></section>
+
+  <section class="section" style="padding-top:0"><div class="wrap"><div class="cta-band">
+    <span class="eyebrow" style="color:var(--gold)">Ready when you are</span>
+    <h2>Let's find your floor.</h2>
+    <p>Browse the catalog, preview it in your room, then send a quote request — we handle measuring, product and installation from there.</p>
+    <div class="hero-cta"><button class="btn btn-primary" data-view="shop">Shop floors</button><button class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.3)" onclick="App.openQuote(null,null)">Request a quote</button></div>
+  </div></div></section>
+</main>
+
+<!-- ================= SHOP ================= -->
+<main id="view-shop" class="view"><div class="wrap">
+  <div class="shop">
+    <aside class="filters" id="shopFilters"></aside>
+    <div class="shop-main">
+      <span class="eyebrow">The catalog</span>
+      <h1>Shop floors</h1>
+      <div class="shop-bar">
+        <div class="searchbox">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4-4"/></svg>
+          <input id="searchInput" placeholder="Search Mohawk, oak, waterproof…">
+        </div>
+        <button class="btn btn-ghost btn-sm mfilter" id="mfilterBtn">Filters</button>
+        <select class="sortsel" id="sortSelect">
+          <option value="featured">Featured</option>
+          <option value="priceLow">Price: low to high</option>
+          <option value="priceHigh">Price: high to low</option>
+          <option value="name">Name A–Z</option>
+        </select>
+      </div>
+      <div class="result-meta" id="resultMeta"></div>
+      <div class="product-grid" id="shopGrid"></div>
+    </div>
+  </div>
+</div></main>
+
+<!-- ================= QUALITY LAB ================= -->
+<main id="view-lab" class="view"><section class="section"><div class="wrap" id="labRoot"></div></section></main>
+
+<!-- ================= SERVICES ================= -->
+<main id="view-services" class="view"><section class="section"><div class="wrap">
+  <span class="eyebrow">What we do</span>
+  <h1 style="font-size:clamp(2.2rem,4vw,3.4rem);max-width:18ch;margin:6px 0 14px">More than flooring — a managed, on-schedule install.</h1>
+  <p style="color:var(--ink-soft);max-width:60ch;font-size:1.1rem">R.E.O. Flooring Solutions supplies and installs vinyl, tile, carpet and hardwood for single-family homes, multifamily communities and bank-owned properties across the Charlotte metro and surrounding counties.</p>
+  <div class="cat-rail" style="grid-template-columns:repeat(3,1fr);margin-top:36px">
+    <div class="lab-card"><span class="eyebrow muted">01</span><h3 style="margin:6px 0 8px">Flooring installation</h3><p style="color:var(--ink-soft)">Expert installation of carpet, luxury vinyl, hardwood, laminate and tile — done right, cleaned up, and built to last.</p></div>
+    <div class="lab-card"><span class="eyebrow muted">02</span><h3 style="margin:6px 0 8px">Job supervision &amp; coordination</h3><p style="color:var(--ink-soft)">We manage the schedule, crews and materials end-to-end so your turn or remodel stays on time and on budget.</p></div>
+    <div class="lab-card"><span class="eyebrow muted">03</span><h3 style="margin:6px 0 8px">Property &amp; multifamily turns</h3><p style="color:var(--ink-soft)">Fast, reliable flooring for bank-owned and rental properties — volume pricing and dependable turnaround.</p></div>
+  </div>
+  <div style="margin-top:32px" class="hero-cta"><button class="btn btn-primary" data-view="shop">Browse products</button><button class="btn btn-ghost" onclick="App.openQuote(null,null)">Request an estimate</button></div>
+</div></section></main>
+
+<!-- ================= ABOUT ================= -->
+<main id="view-about" class="view"><section class="section"><div class="wrap hero-grid" style="align-items:start">
+  <div>
+    <span class="eyebrow">Who we are</span>
+    <h1 style="font-size:clamp(2.2rem,4vw,3.4rem);margin:6px 0 14px">Solutions from the floor up.</h1>
+    <p style="color:var(--ink-soft);font-size:1.1rem;margin-bottom:16px">Since 2012, R.E.O. Flooring Solutions has helped thousands of Carolina homeowners, investors and property managers choose and install the right floor for the way they live and work.</p>
+    <p style="color:var(--ink-soft)">We pair the industry's most trusted brands with hands-on project coordination — so you get great materials <em>and</em> a smooth, supervised installation from a team that answers the phone.</p>
+    <div class="hero-stats"><div class="s"><b>2012</b><span>Established</span></div><div class="s"><b>1,000s</b><span>Projects delivered</span></div><div class="s"><b>9</b><span>Brand partners</span></div></div>
+  </div>
+  <div class="lab-card">
+    <h3 style="margin-bottom:10px">Visit / reach us</h3>
+    <p style="color:var(--ink-soft);line-height:2">
+      <b>R.E.O. Flooring Solutions</b><br>
+      5005 Smith Farm Rd.<br>Stallings, NC 28104<br>
+      <a style="color:var(--clay);font-weight:700" href="tel:7048211133">(704) 821-1133</a><br>
+      Serving Charlotte Metro &amp; surrounding counties
+    </p>
+    <button class="btn btn-primary btn-block" style="margin-top:12px" onclick="App.openQuote(null,null)">Request a quote</button>
+  </div>
+</div></section></main>
+
+<!-- ================= CONTACT ================= -->
+<main id="view-contact" class="view"><section class="section"><div class="wrap" style="max-width:680px;margin-inline:auto;text-align:center">
+  <span class="eyebrow">Contact</span>
+  <h1 style="font-size:clamp(2.2rem,4vw,3.2rem);margin:6px 0 12px">Let's talk about your floors.</h1>
+  <p style="color:var(--ink-soft);font-size:1.1rem;margin-bottom:8px">Call <a style="color:var(--clay);font-weight:700" href="tel:7048211133">(704) 821-1133</a> or send a quote request and we'll follow up fast.</p>
+  <div class="hero-cta" style="justify-content:center;margin-top:18px"><button class="btn btn-primary" onclick="App.openQuote(null,null)">Request a quote</button><button class="btn btn-ghost" data-view="shop">Browse floors</button></div>
+</div></section></main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site"><div class="wrap">
+  <div class="foot-grid">
+    <div>
+      <img src="images/image.png" alt="R.E.O. Flooring Solutions" style="height:46px;margin-bottom:14px;filter:brightness(0) invert(1);opacity:.92">
+      <p style="max-width:32ch">Solutions from the floor up. Charlotte metro's trusted source for carpet, vinyl, hardwood and tile since 2012.</p>
+    </div>
+    <div><h5>Explore</h5><a href="#" data-view="shop">Shop floors</a><a href="#" data-view="lab">Quality Lab</a><a href="#" data-view="services">Services</a><a href="#" data-view="about">About</a></div>
+    <div><h5>Brands</h5><a href="#" data-view="shop">Mohawk</a><a href="#" data-view="shop">Karastan</a><a href="#" data-view="shop">Mullican</a><a href="#" data-view="shop">Armstrong</a><a href="#" data-view="shop">Bruce</a></div>
+    <div><h5>Contact</h5><a href="tel:7048211133">(704) 821-1133</a><a>5005 Smith Farm Rd.</a><a>Stallings, NC 28104</a><a href="#" onclick="App.openQuote(null,null);return false">Request a quote</a></div>
+  </div>
+  <div class="foot-bot"><span>© 2026 R.E.O. Flooring Solutions · Prototype</span><span>Built by doITbetter labs</span></div>
+</div></footer>
+
+<!-- ================= OVERLAYS ================= -->
+<div class="scrim"></div>
+
+<!-- product drawer -->
+<aside class="drawer" id="pdDrawer">
+  <div class="drawer-head"><b style="font-family:var(--display);font-size:1.2rem">Product details</b><button class="iconbtn" data-close>✕</button></div>
+  <div style="padding:22px 26px 60px" id="pdBody"></div>
+</aside>
+
+<!-- visualizer modal -->
+<div class="modal" id="vizModal"><div class="modal-card">
+  <div class="modal-head"><div><h3>See it in your room</h3><div class="sub">Drag the corners to fit · upload your own photo</div></div><button class="iconbtn" data-close>✕</button></div>
+  <div class="modal-body"><div class="tool-layout"><div class="stage" id="vizStage"></div><div class="tool-side" id="vizSide"></div></div></div>
+</div></div>
+
+<!-- measure modal -->
+<div class="modal" id="measModal"><div class="modal-card">
+  <div class="modal-head"><div><h3>Measure my room</h3><div class="sub">A fast estimate — not a contract measurement</div></div><button class="iconbtn" data-close>✕</button></div>
+  <div class="modal-body"><div class="tool-layout"><div class="stage" id="measStage"></div><div class="tool-side" id="measSide"></div></div></div>
+</div></div>
+
+<!-- quote modal -->
+<div class="modal" id="quoteModal"><div class="modal-card" style="width:min(620px,100%)">
+  <div class="modal-head"><div><h3>Request a quote</h3><div class="sub">No obligation · we'll follow up fast</div></div><button class="iconbtn" data-close>✕</button></div>
+  <div class="modal-body" id="quoteBody"></div>
+</div></div>
+
+<!-- toast -->
+<div class="toast" id="toast"><span class="ok">✓</span><span class="msg"></span></div>
+
+<script src="data.js"></script>
+<script src="textures.js"></script>
+<script src="visualizer.js"></script>
+<script src="measure.js"></script>
+<script src="education.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
